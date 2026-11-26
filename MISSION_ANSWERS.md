@@ -58,8 +58,10 @@
 ## Part 3 — Cloud Deployment
 
 ### Exercise 3.1 — Deploy
-- Platform: _[Railway / Render]_
-- URL public: _[https://... — điền sau khi deploy]_ (chi tiết + lệnh test ở `DEPLOYMENT.md`)
+- Platform: **Render** (Web Service Free, runtime Docker, Root Directory `06-lab-complete`) + Render Key Value làm Redis. Railway yêu cầu gói trả phí nên không dùng.
+- URL public: https://k5-l3a-day14-buixuanthanh-2a202603521.onrender.com (chi tiết + lệnh test ở `DEPLOYMENT.md`)
+- Kết quả: `/health` → 200, `/ready` → `{"ready":true}`, `/ask` không key → 401, có key → 200 kèm `cost_usd`.
+- Lỗi gặp khi deploy và cách sửa: lần build đầu Render dùng nhầm `Dockerfile` ở gốc repo (ví dụ Go của Part 2, lỗi `go build`) → đặt Root Directory = `06-lab-complete`. Lúc đầu `/ready` trả 503 "redis unavailable" → tạo Render Key Value cùng region và thêm `REDIS_URL`.
 - Screenshot: `screenshots/dashboard.png`, `screenshots/running.png`, `screenshots/test.png`
 
 ### Câu hỏi thảo luận
